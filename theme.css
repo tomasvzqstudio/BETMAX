@@ -1,0 +1,145 @@
+/* ─────────────────────────────────────────────────────────
+   BETMAX · tema visual tipo app de apuestas real
+   Tipografía Nunito Sans (local), fondo #111, tarjetas #292929,
+   cuotas amarillas sin negrita, cabeceras de competición en franja.
+   Se carga DESPUÉS del estilo de cada pantalla.
+   ───────────────────────────────────────────────────────── */
+@font-face { font-family:'NS'; src:url('fonts/nunito-sans-latin-400-normal.woff2') format('woff2'); font-weight:400; font-display:block; }
+@font-face { font-family:'NS'; src:url('fonts/nunito-sans-latin-600-normal.woff2') format('woff2'); font-weight:500 600; font-display:block; }
+@font-face { font-family:'NS'; src:url('fonts/nunito-sans-latin-700-normal.woff2') format('woff2'); font-weight:700; font-display:block; }
+@font-face { font-family:'NS'; src:url('fonts/nunito-sans-latin-800-normal.woff2') format('woff2'); font-weight:800; font-display:block; }
+@font-face { font-family:'NS'; src:url('fonts/nunito-sans-latin-900-normal.woff2') format('woff2'); font-weight:900; font-display:block; }
+
+:root {
+  --bg:#111111; --bg-dark:#111111; --green-dark:#111111; --green-surf:#292929;
+  --card:#292929; --card-2:#2f2f2f; --odd:#232323; --border:#2c2c2c;
+  --yellow:#ffdf1b; --odd-yellow:#ffdf1b;
+  --white:#ffffff; --white-dim:#c9c9c9; --dim:#c9c9c9; --grey:#8c8c8c;
+  --green-live:#7ee35e; --green-gain:#38e27f;
+  --band-football:linear-gradient(90deg,#3c5732 0%,#2b3a27 100%);
+  --band-tennis:linear-gradient(90deg,#2f4867 0%,#26364a 100%);
+  --band-basket:linear-gradient(90deg,#5b3b26 0%,#3c2a1f 100%);
+  --band-esports:linear-gradient(90deg,#45346b 0%,#2e2548 100%);
+}
+
+html, body { background:#111 !important; }
+*, *::before, *::after, svg text {
+  font-family:'NS', 'Nunito Sans', -apple-system, 'Helvetica Neue', Arial, sans-serif !important;
+  font-stretch:normal !important;
+}
+body { color:#fff; -webkit-font-smoothing:antialiased; }
+
+/* ── Logo ── */
+.logo { font-weight:900 !important; letter-spacing:-0.02em !important; font-size:28px !important; color:#fff !important; }
+.logo span { color:var(--yellow) !important; }
+
+/* ── Cabecera de evento (back · título · compartir) ── */
+.ev-head { display:grid !important; grid-template-columns:44px 1fr 44px; align-items:center; gap:8px;
+  padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px !important; border-bottom:none !important; flex-shrink:0; }
+.ev-head.tennis   { background:linear-gradient(180deg,#375c8c 0%,#22344c 55%,#111 100%) !important; }
+.ev-head.football { background:linear-gradient(180deg,#2f5a3a 0%,#1f3326 55%,#111 100%) !important; }
+.round-btn { width:40px; height:40px; border-radius:50%; background:rgba(0,0,0,0.28); border:1px solid rgba(255,255,255,0.16);
+  display:flex; align-items:center; justify-content:center; margin:0 !important; text-decoration:none; }
+.ev-title { text-align:center; font-size:16px; font-weight:600; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+/* ── Indicador en directo ── */
+.live-tag { display:inline-flex; align-items:center; gap:6px; color:#ff4d4d; font-weight:800; font-size:12px; letter-spacing:0.02em; }
+.live-tag i { width:7px; height:7px; border-radius:50%; background:#ff3b3b; animation:blink 1.2s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.25} }
+
+/* ── Tarjetas de apuesta (Sakura / Getafe): mismas proporciones, estética sobria ── */
+.bet-card, .tempt { background:#1d1d1d !important; border:1.5px solid var(--yellow) !important; border-radius:10px !important; box-shadow:none !important; }
+.bc-tag, .tempt-tag { background:var(--yellow) !important; color:#111 !important; font-weight:800 !important; font-size:11px !important; letter-spacing:0.04em !important; border-radius:4px !important; }
+.tempt-hot { font-weight:800 !important; font-size:11px !important; letter-spacing:0.04em !important; border-radius:4px !important; }
+.bc-pick-name, .tempt-name { font-weight:800 !important; letter-spacing:-0.01em; }
+.bc-pick-name { font-size:22px !important; }
+.tempt-name { font-size:23px !important; }
+.bc-pick-market, .tempt-mkt { font-weight:700 !important; }
+.bc-odd, .tempt-odd { background:#2a2a2a !important; border:1px solid #3a3a3a !important; border-radius:6px !important; }
+.bc-odd-lbl, .tempt-odd small { color:#a9a9a9 !important; font-weight:700 !important; letter-spacing:0.05em !important; }
+.bc-odd-val, .tempt-odd b { color:var(--yellow) !important; font-weight:600 !important; }
+.bc-amounts, .tempt-amounts { background:#292929 !important; border-radius:8px !important; }
+.bc-col-label, .tempt-amounts .lbl { color:#a9a9a9 !important; font-weight:700 !important; letter-spacing:0.02em !important; font-size:10.5px !important; }
+.bc-col-value, .tempt-amounts .amt { font-weight:800 !important; letter-spacing:-0.03em !important; }
+.bc-col-value { font-size:40px !important; }
+.tempt-amounts .amt { font-size:33px !important; }
+.bc-arrow, .tempt-amounts .arrow { color:#8c8c8c !important; opacity:1 !important; }
+.btn-bet, .btn-place { font-weight:800 !important; letter-spacing:0.01em !important; border-radius:8px !important; background:var(--yellow) !important; color:#111 !important; }
+.btn-place:disabled { background:#3a3a3a !important; color:#8c8c8c !important; }
+
+/* ── Franja de marcador (tenis) ── */
+.game-live-bar { background:#111 !important; border-bottom:1px solid #2a2a2a !important; }
+.glb-name { font-weight:800 !important; font-size:15px !important; letter-spacing:-0.01em; }
+.glb-score { font-weight:800 !important; letter-spacing:-0.02em; }
+.glb-country { color:#8c8c8c !important; font-weight:700 !important; }
+.glb-sub { color:#8c8c8c !important; letter-spacing:0 !important; text-transform:none !important; font-size:11px !important; font-weight:600; }
+.glb-sep { color:#3f3f3f !important; }
+
+/* ── Mapa: rótulos y paneles con la tipografía nueva ── */
+.map-big-score { font-weight:900 !important; letter-spacing:-0.03em; }
+.map-player-name { font-weight:800 !important; letter-spacing:0 !important; }
+.map-status { background:#111 !important; border-bottom:1px solid #2a2a2a !important; font-size:14px !important; color:#d0d0d0 !important; }
+.map-status b { font-weight:800 !important; }
+
+/* ── Pestañas tipo píldora ── */
+.stats-tabs, .tabs { background:#111 !important; border-bottom:none !important; gap:6px; padding:10px 12px 8px !important; display:flex; }
+.stats-tab, .tab { flex:0 0 auto !important; padding:8px 16px !important; border:none !important; border-radius:20px !important;
+  background:transparent !important; color:#d6d6d6 !important; text-transform:none !important; letter-spacing:0 !important;
+  font-size:14px !important; font-weight:600 !important; }
+.stats-tab.active, .tab.on { background:#fff !important; color:#111 !important; font-weight:800 !important; }
+.stats-content { background:#111; }
+.stat-player-row, .stat-line { border-bottom-color:#262626 !important; }
+.stat-player-lbl { font-weight:700 !important; }
+.stat-set-val, .stat-cell-val, .stat-line-v { font-weight:800 !important; }
+.stat-cell { background:#1b1b1b; border-right-color:#111 !important; }
+.stat-grid { gap:2px; }
+
+/* ── Mercados ── */
+.mkt { background:#292929 !important; border:none !important; border-radius:10px !important; }
+.mkt-h { font-size:17px !important; font-weight:800 !important; padding:14px 14px 10px !important; }
+.opt { background:#232323 !important; border-radius:6px !important; border:none !important; }
+.opt span { font-size:13px !important; color:#d6d6d6 !important; font-weight:600; }
+.opt b { color:var(--odd-yellow) !important; font-weight:600 !important; font-size:18px !important; }
+.opt.sel { background:var(--yellow) !important; }
+.opt.sel span, .opt.sel b { color:#111 !important; }
+
+/* ── Marcador fútbol ── */
+.score { background:transparent !important; border-bottom:none !important; padding-top:4px !important; }
+.team { font-weight:800 !important; font-size:18px !important; letter-spacing:-0.01em; }
+.goals { font-weight:800 !important; letter-spacing:-0.02em !important; }
+.goals .sep { color:#5a5a5a !important; }
+.clock { background:transparent !important; border:1.5px solid #3a8f5c; color:#7ee35e !important; font-weight:800 !important; border-radius:6px !important; }
+.added { color:#a9a9a9 !important; font-weight:600 !important; }
+.mom-lbl { font-weight:800 !important; border-radius:6px !important; }
+
+/* Fila de vistas tipo app (mapa / vídeo / estadísticas…) */
+.view-row { display:flex; align-items:center; gap:18px; padding:4px 14px 10px; background:#111; overflow-x:auto; scrollbar-width:none; }
+.view-row::-webkit-scrollbar { display:none; }
+.view-toggle { display:flex; background:#292929; border-radius:8px; padding:4px; gap:2px; flex-shrink:0; }
+.view-toggle span { width:46px; height:30px; border-radius:6px; display:flex; align-items:center; justify-content:center; }
+.view-toggle span.on { background:#3f3f3f; }
+.view-row .vt { color:#d6d6d6; font-size:15px; font-weight:600; white-space:nowrap; }
+
+/* ── Boleto ── */
+.sheet { background:#1d1d1d !important; border-top:1px solid #333 !important; border-radius:16px 16px 0 0 !important; }
+.sh-title { font-weight:800 !important; }
+.sel-box { background:#292929 !important; border-radius:8px !important; }
+.sel-name { font-weight:800 !important; }
+.sel-odd { color:var(--yellow) !important; font-weight:600 !important; }
+.stake-box { border-radius:8px !important; }
+.stake-box b { font-weight:800 !important; }
+.chip { background:#292929 !important; border:1.5px solid transparent !important; border-radius:8px !important; font-weight:700 !important; }
+.chip.on { border-color:var(--yellow) !important; color:var(--yellow) !important; background:#292929 !important; }
+.win-row b { font-weight:800 !important; letter-spacing:-0.02em; }
+.ok-title { font-weight:800 !important; }
+.ticket { background:#292929 !important; border-radius:8px !important; }
+.tk b { font-weight:800 !important; }
+
+/* ── Talón final (Sakura) ── */
+.mb-head { background:#111 !important; font-weight:800 !important; }
+.mb-tabs { background:#111 !important; }
+.mb-card { background:#292929 !important; border:none !important; border-radius:10px !important; }
+.mb-top { background:#232323 !important; border-bottom:none !important; }
+.mb-name { font-weight:800 !important; }
+.mb-total b { font-weight:900 !important; letter-spacing:-0.03em; }
+.mb-money b { font-weight:800 !important; }

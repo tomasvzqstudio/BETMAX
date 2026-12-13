@@ -7,83 +7,86 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="BETMAX">
-<meta name="theme-color" content="#080f0a">
+<meta name="theme-color" content="#111111">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <title>BETMAX</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700;900&family=Roboto:wght@400;500;700&display=swap');
-:root {
-  --bg:#0c1f13; --bg-dark:#080f0a; --border:#274035;
-  --yellow:#f5c518; --white:#fff; --dim:#b9c4bd; --grey:#7a8a80; --red:#d93030; --odd:#1d3d28;
-}
 * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-html { height:100%; background:var(--bg); }
+html { height:100%; background:#111; }
 body {
   height:100vh; height:100dvh; max-width:430px; margin:0 auto; overflow:hidden;
-  display:flex; flex-direction:column; background:var(--bg); color:var(--white);
-  font-family:'Roboto',sans-serif; overscroll-behavior:none;
-  -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
+  display:flex; flex-direction:column; background:#111; color:#fff;
+  overscroll-behavior:none; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
 }
 a { color:inherit; text-decoration:none; }
 
-/* HEADER */
-.app-header { background:var(--bg-dark); padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--border); flex-shrink:0; }
-.logo { font-family:'Roboto Condensed',sans-serif; font-weight:900; font-size:30px; line-height:1; color:var(--yellow); letter-spacing:0.02em; }
-.logo span { color:#fff; }
-.hdr-right { display:flex; align-items:center; gap:10px; }
-.hdr-btn { width:36px; height:36px; border-radius:50%; background:#13261a; border:1px solid var(--border); display:flex; align-items:center; justify-content:center; }
+/* CABECERA */
+.top { flex-shrink:0; padding:calc(10px + env(safe-area-inset-top,0px)) 14px 6px; display:flex; align-items:center; justify-content:space-between; }
+.top-right { display:flex; align-items:center; gap:8px; }
+.bal { display:flex; align-items:center; gap:6px; height:38px; padding:0 14px; border-radius:20px; border:1.5px solid #2f6b47; font-size:15px; font-weight:800; }
+.bal small { font-size:11px; color:#9a9a9a; font-weight:600; }
+.avatar { width:38px; height:38px; border-radius:50%; border:1.5px solid #2f6b47; display:flex; align-items:center; justify-content:center; }
+.page-title { flex-shrink:0; padding:4px 14px 2px; font-size:30px; font-weight:800; letter-spacing:-0.02em; }
 
 /* DEPORTES */
-.sports { display:flex; gap:6px; padding:10px 10px; overflow-x:auto; flex-shrink:0; background:var(--bg-dark); border-bottom:1px solid var(--border); scrollbar-width:none; }
+.sports { flex-shrink:0; display:flex; overflow-x:auto; scrollbar-width:none; border-bottom:2px solid #262626; padding:6px 4px 0; }
 .sports::-webkit-scrollbar { display:none; }
-.sport { flex-shrink:0; display:flex; flex-direction:column; align-items:center; gap:3px; min-width:62px; padding:6px 4px 5px; border-radius:10px; color:var(--dim); font-family:'Roboto Condensed',sans-serif; font-size:12px; font-weight:700; }
-.sport .ic { width:26px; height:26px; display:block; }
-.sport .ct { font-size:10px; color:var(--grey); font-weight:400; }
-.sport.on { background:rgba(245,197,24,0.12); color:var(--yellow); box-shadow:inset 0 0 0 1px rgba(245,197,24,0.4); }
-
-/* TÍTULO */
-.live-title { display:flex; align-items:center; justify-content:space-between; padding:12px 14px 9px; flex-shrink:0; }
-.live-title h1 { font-family:'Roboto Condensed',sans-serif; font-size:22px; font-weight:900; display:flex; align-items:center; gap:9px; }
-.live-pill { display:inline-flex; align-items:center; gap:6px; background:var(--red); padding:5px 10px; border-radius:4px; font-size:13px; font-weight:900; letter-spacing:0.08em; font-family:'Roboto Condensed',sans-serif; }
-.live-dot { width:8px; height:8px; background:#fff; border-radius:50%; animation:blink 1s infinite; }
-@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
-.live-title .count { color:var(--grey); font-size:13px; }
+.sport { flex-shrink:0; min-width:78px; display:flex; flex-direction:column; align-items:center; gap:6px; padding:6px 10px 10px; color:#a3a3a3; font-size:14px; font-weight:600; position:relative; }
+.sport img, .sport svg { width:30px; height:30px; display:block; }
+.sport img { filter:saturate(0.55) brightness(0.8); }
+.sport.on { color:#fff; font-weight:800; }
+.sport.on img { filter:none; }
+.sport.on::after { content:''; position:absolute; left:14px; right:14px; bottom:-2px; height:3px; border-radius:2px; background:#f6862c; }
 
 /* LISTA */
-.list { flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch; }
-.comp { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 14px 7px; background:#0f2417; border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
-.comp-name { font-family:'Roboto Condensed',sans-serif; font-size:14px; font-weight:700; color:var(--dim); display:flex; align-items:center; gap:7px; }
-.cic { width:16px; height:16px; display:block; }
-.comp-cols { display:flex; gap:6px; font-size:11px; color:var(--grey); font-family:'Roboto Condensed',sans-serif; }
-.comp-cols span { width:52px; text-align:center; }
+.list { flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:0 0 16px; }
+.sec { display:flex; align-items:center; gap:10px; padding:20px 14px 6px; font-size:24px; font-weight:800; letter-spacing:-0.01em; }
+.sec img { width:26px; height:26px; }
+.subtabs { display:flex; gap:24px; padding:8px 14px 0; overflow-x:auto; scrollbar-width:none; margin-bottom:10px; }
+.subtabs::-webkit-scrollbar { display:none; }
+.subtabs span { flex-shrink:0; padding-bottom:8px; font-size:16px; color:#d0d0d0; font-weight:600; }
+.subtabs span.on { color:#fff; font-weight:800; box-shadow:inset 0 -3px 0 #7ee35e; }
 
-.ev { display:flex; align-items:center; gap:8px; padding:10px 12px 10px 14px; border-bottom:1px solid var(--border); position:relative; }
-.ev:active { background:#143021; }
-.ev-main { flex:1; min-width:0; }
-.ev-time { font-family:'Roboto Condensed',sans-serif; font-size:12px; color:#ff7070; font-weight:700; margin-bottom:4px; display:flex; align-items:center; gap:7px; }
-.min-badge { background:var(--red); color:#fff; padding:1px 6px; border-radius:3px; animation:pulse 1.4s infinite; }
-@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.55} }
-.ev-row { display:flex; align-items:center; gap:5px; font-family:'Roboto Condensed',sans-serif; font-size:16px; font-weight:700; line-height:1.4; }
-.ev-row .nm { flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.ev-row .sc { min-width:15px; text-align:center; color:var(--yellow); font-weight:900; }
-.ev-row .sc.g { color:var(--white); }
-.srv { width:6px; height:6px; border-radius:50%; background:var(--yellow); flex-shrink:0; }
-.srv.off { background:transparent; }
-.flag { width:18px; height:12px; border-radius:2px; flex-shrink:0; display:block; }
-.ev-odds { display:flex; gap:6px; flex-shrink:0; }
-.odd { width:52px; height:44px; border-radius:6px; background:var(--odd); display:flex; align-items:center; justify-content:center; font-family:'Roboto Condensed',sans-serif; font-size:15px; font-weight:700; color:var(--yellow); }
-.ev.hot { background:linear-gradient(90deg, rgba(245,197,24,0.09), rgba(245,197,24,0)); }
-.ev.hot::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--yellow); }
+.band { margin:8px 6px 4px; display:flex; align-items:center; gap:8px; padding:10px 10px; border-radius:6px; font-size:16px; font-weight:800; }
+.band.fb { background:linear-gradient(90deg,#3c5732 0%,#2b3a27 100%); }
+.band.tn { background:linear-gradient(90deg,#2f4867 0%,#26364a 100%); }
+.band.bk { background:linear-gradient(90deg,#5b3b26 0%,#3c2a1f 100%); }
+.band .nm { flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.band .cols { display:flex; gap:3px; }
+.band .cols span { width:56px; text-align:center; font-size:12.5px; font-weight:600; color:#e6e6e6; line-height:1.15; }
+.star { width:20px; height:20px; flex-shrink:0; }
+
+.ev { display:block; margin:0 6px 6px; background:#292929; border-radius:8px; padding:10px 8px 8px 12px; }
+.ev-grid { display:flex; align-items:stretch; gap:8px; }
+.teams { flex:1; min-width:0; display:flex; flex-direction:column; justify-content:space-around; gap:10px; }
+.trow { display:flex; align-items:center; gap:7px; font-size:16px; font-weight:800; letter-spacing:-0.01em; }
+.trow .nm { flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.shirt, .crest { width:22px; height:22px; flex-shrink:0; object-fit:contain; display:block; }
+.sbox { min-width:28px; height:28px; padding:0 4px; border-radius:4px; background:#3f3f3f; display:flex; align-items:center; justify-content:center; font-size:17px; font-weight:800; }
+.games { min-width:16px; text-align:center; font-size:16px; font-weight:600; color:#e6e6e6; }
+.srv { width:0; height:0; border-top:6px solid transparent; border-bottom:6px solid transparent; border-left:7px solid #4aa3ff; margin-left:-12px; margin-right:-2px; }
+.srv.off { border-left-color:transparent; }
+.odds3 { display:flex; gap:3px; }
+.odds3 .o { width:56px; border-radius:5px; background:#232323; display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:400; color:#ffdf1b; }
+.odds-rows { display:flex; flex-direction:column; gap:3px; }
+.odds-rows .r { display:flex; gap:3px; }
+.odds-rows .o { width:56px; height:44px; border-radius:5px; background:#232323; display:flex; align-items:center; justify-content:center; font-size:17px; color:#ffdf1b; }
+.tennis-teams .trow { height:44px; font-size:15.5px; }
+.ev-foot { display:flex; align-items:center; gap:10px; margin-top:8px; color:#d0d0d0; font-size:15px; font-weight:600; }
+.ev-foot .ib { width:26px; height:24px; border:1.5px solid #8c8c8c; border-radius:4px; display:flex; align-items:center; justify-content:center; }
+.clock-live { color:#7ee35e; font-weight:800; }
+.flag { width:20px; height:13px; border-radius:2px; display:block; flex-shrink:0; }
 
 /* NAV */
-.nav { flex-shrink:0; display:flex; background:var(--bg-dark); border-top:1px solid var(--border); padding:7px 0 max(7px, calc(env(safe-area-inset-bottom,0px) - 14px)); }
-.nav a { flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; color:var(--grey); font-family:'Roboto Condensed',sans-serif; font-size:11px; font-weight:700; }
-.nav a.on { color:var(--yellow); }
-.nav svg { width:24px; height:24px; }
+.nav { flex-shrink:0; display:flex; background:#292929; padding:8px 0 max(8px, calc(env(safe-area-inset-bottom,0px) - 12px)); }
+.nav a { flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; color:#fff; font-size:12.5px; font-weight:700; }
+.nav a.on { color:#7ee35e; }
+.nav svg { width:28px; height:28px; }
 </style>
 <link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="theme.css">
 </head>
 <body>
 <script>try{if(sessionStorage.getItem("nav")==="back")document.body.classList.add("back-in");sessionStorage.removeItem("nav");}catch(e){}</script>
@@ -92,145 +95,151 @@ a { color:inherit; text-decoration:none; }
   <defs>
     <symbol id="flag-jp" viewBox="0 0 900 600"><rect fill="#fff" width="900" height="600"/><circle fill="#bc002d" cx="450" cy="300" r="180"/></symbol>
     <symbol id="flag-ie" viewBox="0 0 3 2" preserveAspectRatio="none"><rect fill="#169b62" width="1" height="2"/><rect fill="#fff" x="1" width="1" height="2"/><rect fill="#ff883e" x="2" width="1" height="2"/></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path d="M12 3.2l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3.1-5.4 3.1 1.2-6-4.5-4.2 6.1-.7z" fill="none" stroke="#c9c9c9" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="stats" viewBox="0 0 16 16"><path d="M4 12V8M8 12V4M12 12V6" stroke="#c9c9c9" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="play" viewBox="0 0 16 16"><path d="M6 4.5v7l5.5-3.5z" fill="#c9c9c9"/></symbol>
+    <symbol id="shirt" viewBox="0 0 40 40"><path d="M13 4 L7 7 L2 13 L7 17 L10 15 V36 H30 V15 L33 17 L38 13 L33 7 L27 4 Q20 9 13 4 Z"/></symbol>
   </defs>
 </svg>
 
-<div class="app-header">
+<div class="top">
   <div class="logo">BET<span>MAX</span></div>
-  <div class="hdr-right">
-    <div class="hdr-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b9c4bd" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></div>
-    <div class="hdr-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b9c4bd" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div>
+  <div class="top-right">
+    <div class="bal"><small>Saldo</small>100,30 €</div>
+    <div class="avatar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div>
   </div>
 </div>
 
-<div class="sports">
-  <div class="sport on"><img class="ic" src="icons/directo.png" alt="">Directo<span class="ct">64</span></div>
-  <div class="sport"><img class="ic" src="icons/futbol.png" alt="">Fútbol<span class="ct">23</span></div>
-  <div class="sport"><img class="ic" src="icons/tenis.png" alt="">Tenis<span class="ct">18</span></div>
-  <div class="sport"><img class="ic" src="icons/baloncesto.png" alt="">Baloncesto<span class="ct">9</span></div>
-  <div class="sport"><img class="ic" src="icons/voleibol.png" alt="">Voleibol<span class="ct">5</span></div>
-  <div class="sport"><img class="ic" src="icons/balonmano.png" alt="">Balonmano<span class="ct">4</span></div>
-  <div class="sport"><img class="ic" src="icons/esports.png" alt="">eSports<span class="ct">5</span></div>
-</div>
+<div class="page-title">Directo</div>
 
-<div class="live-title">
-  <h1><span class="live-pill"><span class="live-dot"></span>EN DIRECTO</span>Eventos</h1>
-  <span class="count">64 eventos</span>
+<div class="sports">
+  <div class="sport"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.6L12 17.1l-5.9 3.3 1.3-6.6-4.9-4.5 6.6-.8z" fill="#b8a13a"/></svg>Favoritos</div>
+  <div class="sport on"><img src="icons/llama.png" alt="" style="filter:none">Populares</div>
+  <div class="sport"><img src="icons/futbol.png" alt="">Fútbol</div>
+  <div class="sport"><img src="icons/tenis.png" alt="">Tenis</div>
+  <div class="sport"><img src="icons/baloncesto.png" alt="">Baloncesto</div>
+  <div class="sport"><img src="icons/balonmano.png" alt="">Balonmano</div>
+  <div class="sport"><img src="icons/esports.png" alt="">eSports</div>
 </div>
 
 <div class="list">
 
-  <!-- FÚTBOL -->
-  <div class="comp">
-    <div class="comp-name"><img class="cic" src="icons/futbol.png" alt="">Copa del Rey</div>
-    <div class="comp-cols"><span>1</span><span>X</span><span>2</span></div>
-  </div>
-  <a class="ev hot" href="getafe.html">
-    <div class="ev-main">
-      <div class="ev-time"><span class="min-badge">90'</span>Descuento +4</div>
-      <div class="ev-row"><span class="nm">Getafe</span><span class="sc">1</span></div>
-      <div class="ev-row"><span class="nm">Albacete</span><span class="sc">0</span></div>
+  <!-- ───── FÚTBOL ───── -->
+  <div class="sec"><img src="icons/futbol.png" alt="">Fútbol</div>
+  <div class="subtabs"><span class="on">Resultado final</span><span>Próximo gol</span><span>Encuentro - Goles</span><span>Más goles</span></div>
+
+  <div class="band fb"><svg class="star"><use href="#star"/></svg><span class="nm">Copa del Rey</span><div class="cols"><span>1</span><span>X</span><span>2</span></div></div>
+  <a class="ev" href="getafe.html">
+    <div class="ev-grid">
+      <div class="teams">
+        <div class="trow"><img class="crest" src="getafe-escudo.png" alt=""><span class="nm">Getafe</span><span class="sbox">1</span></div>
+        <div class="trow"><img class="crest" src="albacete-escudo.png" alt="" style="filter:drop-shadow(0 0 1px rgba(255,255,255,.8))"><span class="nm">Albacete</span><span class="sbox">0</span></div>
+      </div>
+      <div class="odds3"><div class="o">1.01</div><div class="o">12.00</div><div class="o">41.00</div></div>
     </div>
-    <div class="ev-odds"><div class="odd">1.01</div><div class="odd">12.00</div><div class="odd">41.00</div></div>
+    <div class="ev-foot"><svg class="star"><use href="#star"/></svg><span class="clock-live" id="gclock">90:00</span><span class="ib"><svg width="14" height="14"><use href="#play"/></svg></span><span class="ib"><svg width="14" height="14"><use href="#stats"/></svg></span></div>
   </a>
 
-  <div class="comp">
-    <div class="comp-name"><img class="cic" src="icons/futbol.png" alt="">LaLiga</div>
-    <div class="comp-cols"><span>1</span><span>X</span><span>2</span></div>
+  <div class="band fb"><svg class="star"><use href="#star"/></svg><span class="nm">La Liga</span><div class="cols"><span>1</span><span>X</span><span>2</span></div></div>
+  <div class="ev">
+    <div class="ev-grid">
+      <div class="teams">
+        <div class="trow"><svg class="shirt" fill="#8fc6ef"><use href="#shirt"/></svg><span class="nm">Celta de Vigo</span><span class="sbox">2</span></div>
+        <div class="trow"><svg class="shirt" fill="#b3122a"><use href="#shirt"/></svg><span class="nm">Osasuna</span><span class="sbox">2</span></div>
+      </div>
+      <div class="odds3"><div class="o">3.40</div><div class="o">1.95</div><div class="o">4.75</div></div>
+    </div>
+    <div class="ev-foot"><svg class="star"><use href="#star"/></svg><span>67:12</span><span class="ib"><svg width="14" height="14"><use href="#stats"/></svg></span></div>
   </div>
   <div class="ev">
-    <div class="ev-main">
-      <div class="ev-time">67'</div>
-      <div class="ev-row"><span class="nm">Celta de Vigo</span><span class="sc">2</span></div>
-      <div class="ev-row"><span class="nm">Osasuna</span><span class="sc">2</span></div>
+    <div class="ev-grid">
+      <div class="teams">
+        <div class="trow"><svg class="shirt" fill="#1c9a4a"><use href="#shirt"/></svg><span class="nm">Real Betis</span><span class="sbox">0</span></div>
+        <div class="trow"><svg class="shirt" fill="#f3d128"><use href="#shirt"/></svg><span class="nm">Villarreal</span><span class="sbox">1</span></div>
+      </div>
+      <div class="odds3"><div class="o">4.20</div><div class="o">3.30</div><div class="o">1.85</div></div>
     </div>
-    <div class="ev-odds"><div class="odd">3.40</div><div class="odd">1.95</div><div class="odd">4.75</div></div>
-  </div>
-  <div class="ev">
-    <div class="ev-main">
-      <div class="ev-time">31'</div>
-      <div class="ev-row"><span class="nm">Real Betis</span><span class="sc">0</span></div>
-      <div class="ev-row"><span class="nm">Villarreal</span><span class="sc">1</span></div>
-    </div>
-    <div class="ev-odds"><div class="odd">4.20</div><div class="odd">3.30</div><div class="odd">1.85</div></div>
+    <div class="ev-foot"><svg class="star"><use href="#star"/></svg><span>31:40</span><span class="ib"><svg width="14" height="14"><use href="#play"/></svg></span><span class="ib"><svg width="14" height="14"><use href="#stats"/></svg></span></div>
   </div>
 
-  <div class="comp">
-    <div class="comp-name"><img class="cic" src="icons/futbol.png" alt="">Premier League</div>
-    <div class="comp-cols"><span>1</span><span>X</span><span>2</span></div>
-  </div>
+  <div class="band fb"><svg class="star"><use href="#star"/></svg><span class="nm">Premier League</span><div class="cols"><span>1</span><span>X</span><span>2</span></div></div>
   <div class="ev">
-    <div class="ev-main">
-      <div class="ev-time">78'</div>
-      <div class="ev-row"><span class="nm">Brighton</span><span class="sc">1</span></div>
-      <div class="ev-row"><span class="nm">Everton</span><span class="sc">1</span></div>
+    <div class="ev-grid">
+      <div class="teams">
+        <div class="trow"><svg class="shirt" fill="#2f63c9"><use href="#shirt"/></svg><span class="nm">Brighton</span><span class="sbox">1</span></div>
+        <div class="trow"><svg class="shirt" fill="#1d3f9b"><use href="#shirt"/></svg><span class="nm">Everton</span><span class="sbox">1</span></div>
+      </div>
+      <div class="odds3"><div class="o">3.10</div><div class="o">1.62</div><div class="o">7.50</div></div>
     </div>
-    <div class="ev-odds"><div class="odd">3.10</div><div class="odd">1.62</div><div class="odd">7.50</div></div>
+    <div class="ev-foot"><svg class="star"><use href="#star"/></svg><span>78:32</span><span class="ib"><svg width="14" height="14"><use href="#stats"/></svg></span></div>
   </div>
 
-  <!-- TENIS -->
-  <div class="comp">
-    <div class="comp-name"><img class="cic" src="icons/tenis.png" alt="">WTA 250 · Melbourne</div>
-    <div class="comp-cols"><span>1</span><span>2</span></div>
-  </div>
-  <a class="ev hot" href="sakura.html">
-    <div class="ev-main">
-      <div class="ev-time">Set 2 · Juego en curso</div>
-      <div class="ev-row"><span class="srv"></span><svg class="flag" viewBox="0 0 900 600"><use href="#flag-jp"/></svg><span class="nm">Sakura Watanabe</span><span class="sc g">1</span><span class="sc">5</span><span class="sc">0</span></div>
-      <div class="ev-row"><span class="srv off"></span><svg class="flag" viewBox="0 0 3 2" preserveAspectRatio="none"><use href="#flag-ie"/></svg><span class="nm">Ruby Anderson</span><span class="sc g">0</span><span class="sc">3</span><span class="sc">0</span></div>
+  <!-- ───── TENIS ───── -->
+  <div class="sec"><img src="icons/tenis.png" alt="">Tenis</div>
+  <div class="subtabs"><span class="on" style="box-shadow:inset 0 -3px 0 #c4ef3a">Principal</span><span>Juego</span></div>
+
+  <div class="band tn"><svg class="star"><use href="#star"/></svg><span class="nm">WTA Melbourne</span><div class="cols"><span>Ganador</span><span>Próximo juego</span></div></div>
+  <a class="ev" href="sakura.html">
+    <div class="ev-grid">
+      <div class="teams tennis-teams" style="gap:3px;justify-content:flex-start">
+        <div class="trow"><span class="srv"></span><svg class="flag" viewBox="0 0 900 600"><use href="#flag-jp"/></svg><span class="nm">Sakura Watanabe</span><span class="sbox">1</span><span class="games">5</span></div>
+        <div class="trow"><span class="srv off"></span><svg class="flag" viewBox="0 0 3 2" preserveAspectRatio="none"><use href="#flag-ie"/></svg><span class="nm">Ruby Anderson</span><span class="sbox">0</span><span class="games">3</span></div>
+      </div>
+      <div class="odds-rows">
+        <div class="r"><div class="o">1.12</div><div class="o">1.50</div></div>
+        <div class="r"><div class="o">6.00</div><div class="o">2.50</div></div>
+      </div>
     </div>
-    <div class="ev-odds"><div class="odd">1.12</div><div class="odd">6.00</div></div>
+    <div class="ev-foot"><svg class="star"><use href="#star"/></svg><span>2º set - 9º juego</span><span class="ib"><svg width="14" height="14"><use href="#play"/></svg></span><span class="ib"><svg width="14" height="14"><use href="#stats"/></svg></span></div>
   </a>
 
-  <div class="comp">
-    <div class="comp-name"><img class="cic" src="icons/tenis.png" alt="">ATP Challenger · Lyon</div>
-    <div class="comp-cols"><span>1</span><span>2</span></div>
-  </div>
+  <div class="band tn"><svg class="star"><use href="#star"/></svg><span class="nm">Challenger de Lyon</span><div class="cols"><span>Ganador</span><span>Próximo juego</span></div></div>
   <div class="ev">
-    <div class="ev-main">
-      <div class="ev-time">Set 1</div>
-      <div class="ev-row"><span class="srv off"></span><span class="nm">M. Delacroix</span><span class="sc g">0</span><span class="sc">3</span><span class="sc">15</span></div>
-      <div class="ev-row"><span class="srv"></span><span class="nm">T. Halvorsen</span><span class="sc g">0</span><span class="sc">4</span><span class="sc">30</span></div>
+    <div class="ev-grid">
+      <div class="teams tennis-teams" style="gap:3px;justify-content:flex-start">
+        <div class="trow"><span class="srv off"></span><span class="nm">M Delacroix</span><span class="sbox">0</span><span class="games">3</span></div>
+        <div class="trow"><span class="srv"></span><span class="nm">T Halvorsen</span><span class="sbox">0</span><span class="games">4</span></div>
+      </div>
+      <div class="odds-rows">
+        <div class="r"><div class="o">2.25</div><div class="o">1.30</div></div>
+        <div class="r"><div class="o">1.62</div><div class="o">3.40</div></div>
+      </div>
     </div>
-    <div class="ev-odds"><div class="odd">2.25</div><div class="odd">1.62</div></div>
+    <div class="ev-foot"><svg class="star"><use href="#star"/></svg><span>1º set - 8º juego</span><span class="ib"><svg width="14" height="14"><use href="#stats"/></svg></span></div>
   </div>
 
-  <!-- BALONCESTO -->
-  <div class="comp">
-    <div class="comp-name"><img class="cic" src="icons/baloncesto.png" alt="">Liga Endesa</div>
-    <div class="comp-cols"><span>1</span><span>2</span></div>
-  </div>
+  <!-- ───── BALONCESTO ───── -->
+  <div class="sec"><img src="icons/baloncesto.png" alt="">Baloncesto</div>
+  <div class="subtabs"><span class="on" style="box-shadow:inset 0 -3px 0 #f6862c">Principal</span><span>Mitad</span><span>Cuarto</span></div>
+  <div class="band bk"><svg class="star"><use href="#star"/></svg><span class="nm">España - Liga ACB</span><div class="cols"><span>Hándicap</span><span>Total</span><span>Ganador</span></div></div>
   <div class="ev">
-    <div class="ev-main">
-      <div class="ev-time">4º cuarto · 03:12</div>
-      <div class="ev-row"><span class="nm">Unicaja</span><span class="sc">78</span></div>
-      <div class="ev-row"><span class="nm">Baskonia</span><span class="sc">74</span></div>
+    <div class="ev-grid">
+      <div class="teams tennis-teams" style="gap:3px;justify-content:flex-start">
+        <div class="trow"><svg class="shirt" fill="#2a8a3e"><use href="#shirt"/></svg><span class="nm">Unicaja</span><span class="sbox">78</span></div>
+        <div class="trow"><svg class="shirt" fill="#2b3f8f"><use href="#shirt"/></svg><span class="nm">Baskonia</span><span class="sbox">74</span></div>
+      </div>
+      <div class="odds-rows">
+        <div class="r"><div class="o" style="font-size:14px;line-height:1.1;flex-direction:column"><span style="color:#d0d0d0">-3.5</span>1.83</div><div class="o" style="font-size:14px;line-height:1.1;flex-direction:column"><span style="color:#d0d0d0">O 171.5</span>1.90</div><div class="o">1.30</div></div>
+        <div class="r"><div class="o" style="font-size:14px;line-height:1.1;flex-direction:column"><span style="color:#d0d0d0">+3.5</span>1.90</div><div class="o" style="font-size:14px;line-height:1.1;flex-direction:column"><span style="color:#d0d0d0">U 171.5</span>1.83</div><div class="o">3.40</div></div>
+      </div>
     </div>
-    <div class="ev-odds"><div class="odd">1.30</div><div class="odd">3.40</div></div>
-  </div>
-
-  <!-- ESPORTS -->
-  <div class="comp">
-    <div class="comp-name"><img class="cic" src="icons/esports.png" alt="">LoL · Superliga</div>
-    <div class="comp-cols"><span>1</span><span>2</span></div>
-  </div>
-  <div class="ev">
-    <div class="ev-main">
-      <div class="ev-time">Mapa 2</div>
-      <div class="ev-row"><span class="nm">Movistar KOI Fénix</span><span class="sc">1</span></div>
-      <div class="ev-row"><span class="nm">Barça eSports</span><span class="sc">0</span></div>
-    </div>
-    <div class="ev-odds"><div class="odd">1.44</div><div class="odd">2.70</div></div>
+    <div class="ev-foot"><svg class="star"><use href="#star"/></svg><span>4º cuarto - 03:12</span><span class="ib"><svg width="14" height="14"><use href="#stats"/></svg></span></div>
   </div>
 </div>
 
 <nav class="nav">
-  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</a>
-  <a href="#" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3" fill="currentColor"/><path d="M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7"/></svg>En directo</a>
-  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Mis apuestas</a>
-  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/><circle cx="16" cy="16" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>Casino</a>
+  <a href="#"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 13 14 4.5 24 13v10.5a1 1 0 0 1-1 1h-5.5V17h-7v7.5H5a1 1 0 0 1-1-1z"/></svg>Inicio</a>
+  <a href="#"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12.5" cy="12.5" r="7.5"/><path d="M18.5 18.5 24 24"/></svg>Deportes</a>
+  <a href="#" class="on"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="14" cy="14" r="3" fill="currentColor"/><path d="M9 9a7 7 0 0 0 0 10M19 9a7 7 0 0 1 0 10M5.5 5.5a12 12 0 0 0 0 17M22.5 5.5a12 12 0 0 1 0 17"/></svg>Directo</a>
+  <a href="#"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="14" r="10"/><path d="M9.5 14.2l3 3 6-6.4"/></svg>Apuestas</a>
+  <a href="#"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="22" height="16" rx="1.5"/><path d="M3 4.5h22M10.3 7v16M17.7 7v16"/><path d="M5 12.5h3.5l-2 5M12.3 12.5h3.5l-2 5M19.7 12.5h3.5l-2 5" stroke-linecap="round" stroke-linejoin="round"/></svg>Casino</a>
 </nav>
 
+<script>
+// Reloj del Getafe en la lista
+(function(){ var s=0, el=document.getElementById('gclock');
+  setInterval(function(){ s++; el.textContent=(90+Math.floor(s/60))+':'+String(s%60).padStart(2,'0'); },1000); })();
+</script>
 <script src="ui.js"></script>
 </body>
 </html>

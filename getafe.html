@@ -7,13 +7,12 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="BETMAX">
-<meta name="theme-color" content="#080f0a">
+<meta name="theme-color" content="#111111">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <title>BETMAX · Getafe vs Albacete</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700;900&family=Roboto:wght@400;500;700&display=swap');
 :root {
   --bg:#0c1f13; --bg-dark:#080f0a; --border:#274035; --card:#122a1b;
   --yellow:#f5c518; --white:#fff; --dim:#b9c4bd; --grey:#7a8a80; --red:#d93030;
@@ -156,20 +155,22 @@ a { color:inherit; text-decoration:none; }
 .tk b.red { color:#ff6b6b; }
 </style>
 <link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="theme.css">
 </head>
 <body>
 <script>try{if(sessionStorage.getItem("nav")==="back")document.body.classList.add("back-in");sessionStorage.removeItem("nav");}catch(e){}</script>
 
-<div class="app-header">
-  <a href="index.html" class="hdr-left" data-back><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span class="logo">BET<span>MAX</span></span></a>
-  <div class="live-pill"><span class="live-dot"></span>EN DIRECTO</div>
+<div class="app-header ev-head football">
+  <a href="index.html" class="hdr-left round-btn" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></a>
+  <div class="ev-title">Copa del Rey</div>
+  <div class="round-btn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/></svg></div>
 </div>
 
 <div class="scroll" id="page">
 
   <!-- MARCADOR -->
   <div class="score">
-    <div class="score-comp">Copa del Rey · Dieciseisavos de final</div>
+    <div class="score-comp"><span class="live-tag"><i></i>EN DIRECTO</span> · Dieciseisavos de final</div>
     <div class="score-main">
       <div class="team">
         <img class="crest" src="getafe-escudo.png" alt="">
@@ -185,6 +186,11 @@ a { color:inherit; text-decoration:none; }
         Albacete
       </div>
     </div>
+  </div>
+
+  <div class="view-row">
+    <div class="view-toggle"><span class="on"><svg width="26" height="18" viewBox="0 0 26 18" fill="none" stroke="#e6e6e6" stroke-width="1.6"><rect x="1" y="1" width="24" height="16" rx="1.5"/><path d="M13 1v16M1 5h4v8H1M25 5h-4v8h4"/></svg></span><span><svg width="26" height="18" viewBox="0 0 26 18"><rect x="1" y="1" width="24" height="16" rx="2" fill="#1f9e5a"/><path d="M10.5 5.5v7l6-3.5z" fill="#fff"/></svg></span></div>
+    <span class="vt">Estadísticas</span><span class="vt">Marcador</span><span class="vt">Resumen</span>
   </div>
 
   <!-- MINI CAMPO -->
@@ -247,7 +253,7 @@ a { color:inherit; text-decoration:none; }
 
   <!-- MERCADOS -->
   <div class="tabs">
-    <div class="tab on">Populares</div><div class="tab">Goles</div><div class="tab">Resultado</div><div class="tab">Córners</div><div class="tab">Tarjetas</div>
+    <div class="tab on">Todos</div><div class="tab">Crear apuesta</div><div class="tab">Goles</div><div class="tab">Resultado</div><div class="tab">Córners</div><div class="tab">Tarjetas</div>
   </div>
 
   <div class="mkt">
