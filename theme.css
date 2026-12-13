@@ -4,11 +4,12 @@
    cuotas amarillas sin negrita, cabeceras de competición en franja.
    Se carga DESPUÉS del estilo de cada pantalla.
    ───────────────────────────────────────────────────────── */
+/* Versión "fina": cada peso pide un archivo un punto más ligero */
 @font-face { font-family:'NS'; src:url('fonts/nunito-sans-latin-400-normal.woff2') format('woff2'); font-weight:400; font-display:block; }
-@font-face { font-family:'NS'; src:url('fonts/nunito-sans-latin-600-normal.woff2') format('woff2'); font-weight:500 600; font-display:block; }
-@font-face { font-family:'NS'; src:url('fonts/nunito-sans-latin-700-normal.woff2') format('woff2'); font-weight:700; font-display:block; }
-@font-face { font-family:'NS'; src:url('fonts/nunito-sans-latin-800-normal.woff2') format('woff2'); font-weight:800; font-display:block; }
-@font-face { font-family:'NS'; src:url('fonts/nunito-sans-latin-900-normal.woff2') format('woff2'); font-weight:900; font-display:block; }
+@font-face { font-family:'NS'; src:url('fonts/nunito-sans-latin-500-normal.woff2') format('woff2'); font-weight:500 600; font-display:block; }
+@font-face { font-family:'NS'; src:url('fonts/nunito-sans-latin-600-normal.woff2') format('woff2'); font-weight:700; font-display:block; }
+@font-face { font-family:'NS'; src:url('fonts/nunito-sans-latin-700-normal.woff2') format('woff2'); font-weight:800; font-display:block; }
+@font-face { font-family:'NS'; src:url('fonts/nunito-sans-latin-800-normal.woff2') format('woff2'); font-weight:900; font-display:block; }
 
 :root {
   --bg:#111111; --bg-dark:#111111; --green-dark:#111111; --green-surf:#292929;
