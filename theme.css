@@ -144,3 +144,57 @@ body { color:#fff; -webkit-font-smoothing:antialiased; }
 .mb-name { font-weight:800 !important; }
 .mb-total b { font-weight:900 !important; letter-spacing:-0.03em; }
 .mb-money b { font-weight:800 !important; }
+/* ═════ Estilo app nativa ═════
+   En iPhone/Mac usa San Francisco (la letra del sistema); en el resto, Inter local. */
+@font-face{font-family:'InterLocal';src:url('fonts/inter-latin.woff2') format('woff2');font-weight:100 900;font-display:block}
+*,*::before,*::after,svg text{font-family:-apple-system,BlinkMacSystemFont,'InterLocal',sans-serif!important}
+/* menos peso: 600 como techo en texto */
+.trow,.band,.sport.on,.subtabs span.on,.team,.glb-name,.bc-pick-name,.tempt-name,.bal,.nav a,.sbox,.stats-tab.active,.tab.on,.btn-bet{font-weight:600!important}
+.nav a{font-weight:500!important}
+.page-title{font-size:20px!important;font-weight:700!important;letter-spacing:0!important}
+.sec{font-size:16px!important;font-weight:600!important;padding:14px 12px 4px!important;gap:7px!important}.sec img{width:17px!important;height:17px!important}
+.sports{padding-top:2px!important}.sport{font-size:11.5px!important;font-weight:400!important;min-width:70px!important;gap:4px!important}.sport img,.sport svg{width:22px!important;height:22px!important}
+.subtabs span{font-size:13.5px!important;font-weight:500!important}
+.band{font-size:13.5px!important;padding:6px 8px!important;border-radius:4px!important;margin:5px 5px 3px!important}.band .cols span{font-size:11.5px!important;font-weight:400!important}.star{width:16px!important;height:16px!important}
+.ev{border-radius:5px!important;padding:6px 5px 6px 9px!important;margin:0 5px 4px!important}
+.trow,.tennis-teams .trow{font-size:13.5px!important;letter-spacing:0!important}.sbox{min-width:19px!important;height:20px!important;font-size:13.5px!important;border-radius:3px!important}
+.teams{gap:7px!important}.shirt,.crest{width:16px!important;height:16px!important}
+.odds3 .o,.odds-rows .o{font-size:13.5px!important;border-radius:4px!important}
+.ev-foot{font-size:12px!important;margin-top:4px!important;gap:6px!important;font-weight:400!important}.ev-foot .ib{width:16px!important;height:16px!important;border-width:1px!important;border-radius:3px!important}
+.nav a{font-size:11px!important}.nav svg{width:25px!important;height:25px!important}
+/* tarjeta: franja llena en lugar de contorno con etiqueta flotante */
+.bet-card,.tempt{border:none!important;background:#292929!important;border-radius:6px!important;padding:40px 12px 12px!important;margin-top:8px!important;overflow:hidden}
+.bc-tag,.tempt-tag{top:0!important;left:0!important;right:0!important;height:30px;line-height:30px!important;padding:0 12px!important;border-radius:0!important;font-size:14px!important;font-weight:600!important;letter-spacing:0!important}
+.tempt-hot{top:6px!important;right:10px!important;background:none!important;color:#111!important;font-size:13px!important;font-weight:500!important;letter-spacing:0!important;padding:0!important}.tempt-hot img{display:none!important}
+.bc-odd,.tempt-odd,.bc-amounts,.tempt-amounts{background:none!important;border:none!important}.bc-amounts,.tempt-amounts{padding:8px 0 2px!important;border-top:1px solid #3b3b3b!important;border-radius:0!important}
+.bc-col-label,.tempt-amounts .lbl,.bc-odd-lbl,.tempt-odd small{text-transform:none!important;letter-spacing:0!important;font-size:12.5px!important;font-weight:400!important}
+.bc-pick-market,.tempt-mkt{color:#d6d6d6!important;font-weight:400!important;font-size:15px!important}
+.bc-col-value,.tempt-amounts .amt{font-weight:600!important}
+.btn-bet{border-radius:4px!important;font-size:16px!important;text-transform:none!important}
+.score .crest{width:54px!important;height:54px!important}
+.view-row{gap:14px!important}.view-row .vt{font-size:13.5px!important;font-weight:500!important}
+
+/* ═════ Color: más saturado ═════ */
+:root{--yellow:#ffdc00;--odd-yellow:#ffe000;--green-live:#4dff5c;--green-gain:#1ff07a}
+.band.fb{background:linear-gradient(90deg,#1f8a34 0%,#14592a 100%)!important}
+.band.tn{background:linear-gradient(90deg,#1766c4 0%,#123f80 100%)!important}
+.band.bk{background:linear-gradient(90deg,#cf5a12 0%,#84380f 100%)!important}
+.band .cols span{color:#fff!important}
+.sport{color:#d0d0d0!important}.sport.on{color:#fff!important}
+.sport img{filter:none!important}.sport svg path{fill:#ffc91f!important}
+.sport.on::after{background:#ff7a1a!important}
+.subtabs span.on{box-shadow:inset 0 -3px 0 #35e04a}
+.odds3 .o,.odds-rows .o{color:#ffe000!important}
+.clock-live,.nav a.on,.clock{color:#4dff5c!important}.clock{border-color:#22b14c!important}
+.bal,.avatar{border-color:#1fa04c!important}
+.ev-head.tennis{background:linear-gradient(180deg,#1668cf 0%,#123b78 55%,#111 100%)!important}
+.ev-head.football{background:linear-gradient(180deg,#148a3c 0%,#0f5227 55%,#111 100%)!important}
+.live-tag{color:#ff3b3b!important}.live-tag i{background:#ff2020!important}
+/* escudos del marcador y fila de vistas */
+.score .crest{width:54px!important;height:54px!important}
+.view-row{gap:14px!important}.view-row .vt{font-size:13.5px!important;font-weight:500!important}
+:root{--blue:#2fb0ff}
+.stake-box b,.win-row b,.sel-name,.sh-title,.ok-title,.tk b,.btn-place,.mb-name,.mb-head,.mb-money b{font-weight:600!important}
+.mb-total b{font-weight:700!important}
+.win-row .lbl{text-transform:none!important;letter-spacing:0!important;font-weight:400!important}
+.btn-place,.chip,.stake-box,.sel-box{border-radius:4px!important}
