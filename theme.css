@@ -198,3 +198,16 @@ body { color:#fff; -webkit-font-smoothing:antialiased; }
 .mb-total b{font-weight:700!important}
 .win-row .lbl{text-transform:none!important;letter-spacing:0!important;font-weight:400!important}
 .btn-place,.chip,.stake-box,.sel-box{border-radius:4px!important}
+
+/* ═════ iPhone, app en pantalla de inicio ═════
+   iOS pinta la barra de estado con el color de la primera franja fija opaca (ancho completo, >10px).
+   Sin ella, iOS 26+ difumina la cabecera. No volver a poner "black-translucent": deja un hueco abajo. */
+.sb-strip{position:fixed;top:0;left:0;right:0;height:12px;z-index:5;background-color:#111}
+.sb-strip.tennis{background-color:#1668cf}
+.sb-strip.football{background-color:#148a3c}
+.ev-head{padding-top:calc(14px + env(safe-area-inset-top,0px))!important}
+.top{padding-top:calc(14px + env(safe-area-inset-top,0px))!important}
+.ev-head.tennis{background:linear-gradient(180deg,#1668cf 12px,#123b78 60%,#111 100%)!important}
+.ev-head.football{background:linear-gradient(180deg,#148a3c 12px,#0f5227 60%,#111 100%)!important}
+body:has(.dim.show) .sb-strip{background-color:#083718;z-index:55}
+body:has(.result-overlay.active) .sb-strip{background-color:#111;z-index:600}
