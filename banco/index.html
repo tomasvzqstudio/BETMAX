@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-title" content="Caudal">
+<meta name="theme-color" content="#007c89">
+<meta name="robots" content="noindex">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<title>Caudal</title>
+<link rel="stylesheet" href="banco.css">
+</head>
+<body class="brand">
+<!-- iOS pinta la barra de estado con el color de esta franja. No usar "black-translucent": deja un hueco abajo. -->
+<div class="sb-strip" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="mark" viewBox="0 0 40 40"><path d="M3 13c6-7 11-7 17 0s11 7 17 0v8c-6 7-11 7-17 0s-11-7-17 0z"/><path d="M3 27c6-7 11-7 17 0s11 7 17 0v8c-6 7-11 7-17 0s-11-7-17 0z" opacity=".55"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5.5v-6h-5v6H4z"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 8h15l-3.5-3.5M20 16H5l3.5 3.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M13 21H7V3h10v6M10.500 18h2M14 15h7l-2.500-2.500M21 15l-2.500 2.500"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><path d="M3 5.500h18v13H3zM3 9.500h18M6.500 15h4"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v15M5.500 13l6.500 6.500 6.500-6.500"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V5M5.500 11L12 4.500l6.500 6.500"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M2.500 4H6l2.500 11h10L21 7H6.700M9.500 19.500h.01M17.500 19.500h.01"/></symbol>
+  <symbol id="i-fuel" viewBox="0 0 24 24"><path d="M5 20V4h9v16M3.500 20h12M7.500 7h4v4h-4zM14 12h2.500v5a1.700 1.700 0 003.500 0V9l-3-3"/></symbol>
+  <symbol id="i-house" viewBox="0 0 24 24"><path d="M5 21V4h9v17M14 9h5v12M3 21h18M8 8h3M8 12h3M8 16h3"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path d="M5 8h11v7a4 4 0 01-4 4H9a4 4 0 01-4-4zM16 10h2a2.500 2.500 0 010 5h-2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4.500 20.500c1-4 4-6 7.500-6s6.500 2 7.500 6"/></symbol>
+</defs></svg>
+
+<div id="app">
+  <main id="v-inicio" class="view">
+    <header class="top">
+      <div class="brandline"><span class="logo" id="logo"><svg><use href="#mark"/></svg>caudal</span><button class="ico" data-go="cuenta" aria-label="Datos de la cuenta"><svg><use href="#i-user"/></svg></button></div>
+      <div class="acc" data-go="cuenta"><span>Cuenta Nómina <em>ES·· 4417</em></span><svg><use href="#i-next"/></svg></div>
+      <div class="bal" data-bal></div>
+      <div class="bal-l">Saldo disponible</div>
+    </header>
+    <div class="scroll">
+      <div class="acts">
+        <button data-go="bizum"><svg><use href="#i-phone"/></svg>Bizum</button>
+        <button data-go="movs"><svg><use href="#i-list"/></svg>Movimientos</button>
+        <button data-go="tarjeta"><svg><use href="#i-card"/></svg>Tarjeta</button>
+        <button data-go="cuenta"><svg><use href="#i-doc"/></svg>Datos</button>
+      </div>
+      <div class="h2"><b>Últimos movimientos</b><button data-go="movs">Ver todos</button></div>
+      <div id="last"></div>
+    </div>
+  </main>
+
+  <main id="v-movs" class="view">
+    <header class="bar"><span></span><h1>Movimientos</h1><span></span></header>
+    <div class="sub"><span>Cuenta Nómina ES·· 4417</span><b data-bal></b></div>
+    <div class="tabs" id="tabs"><button class="on" data-f="all">Todos</button><button data-f="out">Gastos</button><button data-f="in">Ingresos</button></div>
+    <div class="scroll" id="all"></div>
+  </main>
+
+  <main id="v-bizum" class="view">
+    <header class="bar"><span></span><h1>Bizum</h1><span></span></header>
+    <div class="sub"><span>Asociado a tu cuenta</span><b>ES·· 4417</b></div>
+    <div class="scroll" id="biz"></div>
+  </main>
+
+  <main id="v-tarjeta" class="view">
+    <header class="bar"><span></span><h1>Tarjeta</h1><span></span></header>
+    <div class="scroll">
+      <div class="plastic"><div class="p1"><svg><use href="#mark"/></svg>caudal</div><div class="p2">•••• 0382</div><div class="p3"><span>Christian</span><span>Débito</span></div></div>
+      <dl class="kv"><div><dt>Disponible</dt><dd data-bal></dd></div><div><dt>Estado</dt><dd>Activa</dd></div><div><dt>Cuenta asociada</dt><dd>ES·· 4417</dd></div></dl>
+      <div class="h2"><b>Pagos con esta tarjeta</b></div>
+      <div id="cardm"></div>
+    </div>
+  </main>
+
+  <main id="v-cuenta" class="view">
+    <header class="bar"><button data-back aria-label="Volver"><svg><use href="#i-back"/></svg></button><h1>Datos de la cuenta</h1><span></span></header>
+    <div class="scroll"><dl class="kv"><div><dt>Titular</dt><dd>Christian</dd></div><div><dt>Producto</dt><dd>Cuenta Nómina</dd></div><div><dt>IBAN</dt><dd>ES·· ···· ···· ···· ···· 4417</dd></div><div><dt>Saldo disponible</dt><dd data-bal></dd></div><div><dt>Retenciones</dt><dd>0,00 €</dd></div></dl></div>
+  </main>
+
+  <main id="v-det" class="view">
+    <header class="bar"><button data-back aria-label="Volver"><svg><use href="#i-back"/></svg></button><h1>Detalle</h1><span></span></header>
+    <div class="scroll" id="det"></div>
+  </main>
+
+  <nav id="nav">
+    <button data-go="inicio"><svg><use href="#i-home"/></svg>Inicio</button>
+    <button data-go="movs"><svg><use href="#i-list"/></svg>Movimientos</button>
+    <button data-go="bizum"><svg><use href="#i-phone"/></svg>Bizum</button>
+    <button data-go="tarjeta"><svg><use href="#i-card"/></svg>Tarjeta</button>
+  </nav>
+</div>
+
+<div id="splash"><svg><use href="#mark"/></svg><span>caudal</span></div>
+
+<!-- Pantalla bloqueada: negra hasta que se toca; a los 3 s entra el Bizum -->
+<div id="lock"><div class="lk-date" id="lkd"></div><div class="lk-time" id="lkt"></div>
+  <div class="noti" id="noti"><img src="icon-180.png" alt=""><div><div class="n1"><b>Bizum recibido</b><span>ahora</span></div><p>Fabiola te ha enviado <b>100,00 €</b></p><p>«prefiero no saber nada más del tema»</p></div></div>
+</div>
+
+<!-- Control de rodaje: mantener pulsado el logotipo 1 segundo -->
+<div id="ctl"><div class="ctl-in"><h2>Control de rodaje</h2>
+  <button data-scene="a"><b>Sec. 3C · Baño</b><span>Saldo 0,30 €</span></button>
+  <button data-scene="n"><b>Sec. 11 · Llega el Bizum</b><span>Pantalla negra. Toca y, a los 3 s, se ilumina</span></button>
+  <button data-scene="b"><b>Sec. 11 · Abre el banco</b><span>Saldo 100,30 €</span></button>
+  <button data-scene="c"><b>Después de la apuesta</b><span>Saldo 0,30 €, con el cargo de 100 €</span></button>
+  <button class="x" data-close>Cerrar</button></div></div>
+
+<script src="banco.js"></script>
+</body>
+</html>
